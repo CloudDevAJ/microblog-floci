@@ -1,0 +1,4 @@
+{
+    "httpMethod": "POST",
+    "body": "{\"user_id\":\"u100\",\"username\":\"alice\",\"display_name\":\"Alice\",\"bio\":\"Learning cloud computing\"}"
+}
