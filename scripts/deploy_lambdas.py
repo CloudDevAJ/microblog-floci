@@ -34,6 +34,7 @@ functions = {
     "microblog-social": ("social", "social.lambda_handler"),
     "microblog-feed": ("feed", "feed.lambda_handler"),
     "microblog-notifications": ("notifications", "notifications.lambda_handler"),
+    "microblog-media": ("media", "media.lambda_handler"),
 }
 
 
@@ -72,6 +73,7 @@ for name, (module, handler) in functions.items():
             "FLOCI_ENDPOINT": LAMBDA_ENDPOINT,
             "NOTIFICATION_QUEUE_URL": queue_url,
             "NOTIFICATION_TOPIC_ARN": notification_config["topic_arn"],
+            "MEDIA_PUBLIC_ENDPOINT": "http://localhost:4566",
         }
     }
 

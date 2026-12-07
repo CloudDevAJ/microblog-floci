@@ -4,6 +4,7 @@ import time
 import uuid
 import boto3
 from decimal import Decimal
+from botocore.config import Config
 
 # Local AWS connection settings
 ENDPOINT = os.getenv("FLOCI_ENDPOINT", "http://localhost:4566")
@@ -79,3 +80,35 @@ def now():
 # Generate a unique identifier
 def new_id():
     return str(uuid.uuid4())
+
+
+# Media configuration
+MEDIA_BUCKET = "microblog-media"
+
+MEDIA_PUBLIC_ENDPOINT = os.getenv("MEDIA_PUBLIC_ENDPOINT", "http://localhost:4566")
+
+
+# Generate a temporary URL to view an image
+def media_view_url(media_key):
+
+    s3 = boto3.client(
+        "s3",
+        endpoint_url=MEDIA_PUBLIC_ENDPOINT,
+        region_name=REGION,
+        aws_access_key_id="test",
+        aws_secret_access_key="test",
+        config=Config(signature_version="s3v4", s3={"addressing_style": "path"}),
+    )
+
+    return s3.generate_presigned_url(
+        "get_object", Params={"Bucket": MEDIA_BUCKET, "Key": media_key}, ExpiresIn=3600
+    )
+
+
+# Attach a temporary viewing URL to a post response
+def attach_media_url(post):
+
+    if post.get("media_key"):
+        post["media_url"] = media_view_url(post["media_key"])
+
+    return post

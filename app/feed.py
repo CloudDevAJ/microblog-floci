@@ -1,5 +1,5 @@
 from boto3.dynamodb.conditions import Key
-from common import resource, response, path_params
+from common import resource, response, path_params, attach_media_url
 
 # Connect to DynamoDB tables
 ddb = resource("dynamodb")
@@ -40,12 +40,14 @@ def lambda_handler(event, context):
     # Sort all collected posts from newest to oldest
     timeline.sort(key=lambda item: int(item["created_at"]), reverse=True)
 
-    # Return the latest 50 posts
+    # Generate image viewing URLs for the latest posts
+    latest_posts = [attach_media_url(post) for post in timeline[:50]]
+
     return response(
         200,
         {
             "user_id": user_id,
-            "count": min(len(timeline), 50),
-            "posts": timeline[:50],
+            "count": len(latest_posts),
+            "posts": latest_posts,
         },
     )

@@ -10,6 +10,10 @@ def lambda_handler(event, context):
     method = event.get("httpMethod", "GET")
     params = path_params(event)
 
+    # Handle browser CORS preflight requests
+    if method == "OPTIONS":
+        return response(200, {})
+
     # Register a new user
     if method == "POST":
         data = body_of(event)

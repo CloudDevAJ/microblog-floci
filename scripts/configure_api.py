@@ -166,6 +166,27 @@ like_id = add_resource(post_id, "like")
 
 add_method(like_id, "POST", "microblog-social")
 
+# Configure CORS preflight for all application routes
+cors_resources = [
+    users_id,
+    user_id,
+    follow_id,
+    followee_id,
+    timeline_id,
+    posts_id,
+    post_id,
+    like_id,
+]
+
+for resource_id in cors_resources:
+    add_method(resource_id, "OPTIONS", "microblog-users")
+
+# Generate presigned media upload URLs
+media_id = add_resource(root_id, "media")
+
+upload_id = add_resource(media_id, "upload-url")
+
+add_method(upload_id, "POST", "microblog-media")
 
 # Deploy API Gateway
 apigw.create_deployment(restApiId=api_id, stageName=STAGE)
