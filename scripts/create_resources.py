@@ -2,7 +2,7 @@ import sys
 
 sys.path.insert(0, "app")
 
-from common import client
+from app.common import client
 
 ddb = client("dynamodb")
 
