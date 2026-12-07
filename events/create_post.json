@@ -1,0 +1,4 @@
+{
+    "httpMethod": "POST",
+    "body": "{\"author_id\":\"u100\",\"content\":\"My first post from a serverless microblogging platform!\"}"
+}
