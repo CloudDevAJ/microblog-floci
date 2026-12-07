@@ -1,0 +1,22 @@
+# Local Floci data
+/data/
+
+# Python environment and cache
+.venv/
+__pycache__/
+*.pyc
+
+# Lambda deployment packages
+/build/
+*.zip
+
+# Local configuration
+.env
+.env.*
+.aws/
+.notification-config.json
+
+# Course materials
+*.md.pdf
+*.pdf
+*.docx

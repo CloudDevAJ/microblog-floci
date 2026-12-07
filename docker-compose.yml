@@ -1,0 +1,19 @@
+services:
+  floci:
+    image: floci/floci:latest-compat
+    container_name: floci-microblog
+
+    ports:
+      - "4566:4566"
+
+    restart: unless-stopped
+
+    environment:
+      FLOCI_STORAGE_MODE: persistent
+      FLOCI_STORAGE_PERSISTENT_PATH: /app/data
+      FLOCI_STORAGE_PRUNE_VOLUMES_ON_DELETE: "false"
+      FLOCI_HOSTNAME: floci
+      
+    volumes:
+      - ./data:/app/data
+      - /var/run/docker.sock:/var/run/docker.sock
