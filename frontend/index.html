@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MicroJournal — Your daily thoughts</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><div class="top-inner">
+    <a class="brand" href="#home"><span class="logo">✎</span> MicroJournal<span class="accent">.</span></a>
+    <span class="tagline">Small posts. Meaningful connections.</span>
+    <span id="connection" class="status" role="status"><i></i> Not connected</span>
+  </div></header>
+  <main class="layout">
+    <aside class="sidebar">
+      <nav aria-label="Main navigation"><a href="#home" data-view="home">⌂ &nbsp; Home</a><a href="#profile" data-view="profile">◎ &nbsp; Profile</a><a href="#connect" data-view="connect">＋ &nbsp; Connect</a></nav>
+      <section class="panel profile" id="profileSummary">
+        <p class="eyebrow">ACTIVE PROFILE</p>
+        <div id="profileDetails"><p class="muted">Load a demo account.</p></div>
+        <form id="profileForm"><label for="userId">Switch demo user</label><div class="input-row"><input id="userId" value="u200" required placeholder="User ID"><button class="secondary" type="submit">Load</button></div></form>
+        <div class="quick"><button class="secondary" data-user="u100">Alice</button><button class="secondary" data-user="u200">Bob</button></div>
+        <p class="tiny">Demo identity selector, not a login system.</p>
+      </section>
+      <p class="tiny desktop-note">A local serverless application<br>Built with Python, AWS APIs &amp; Floci.</p>
+    </aside>
+    <section id="home" class="feed" aria-label="Home timeline">
+      <div class="heading"><div><p class="eyebrow">YOUR SPACE</p><h1>Home timeline</h1><p id="welcome" class="muted">See what your community is sharing.</p></div><button id="refresh" class="secondary" type="button">↻ Refresh</button></div>
+      <form id="composer" class="panel composer">
+        <label for="content">Share a thought</label>
+        <textarea id="content" maxlength="280" rows="4" placeholder="What's on your mind?"></textarea>
+        <div id="attachmentPreview" class="attachment-preview" hidden>
+          <img id="previewImage" alt="Selected attachment preview">
+          <button id="removeImage" type="button" class="secondary remove-image">Remove image</button>
+          <span id="fileDetails" class="tiny"></span>
+        </div>
+        <input id="imageInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+        <div id="uploadStatus" class="upload-status" hidden role="status" aria-live="polite"><span id="uploadLabel"></span><progress id="uploadProgress" max="100"></progress></div>
+        <div class="composer-bottom"><button id="attachImage" class="secondary" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/></svg> <span>Image</span></button><span id="counter" class="muted">0 / 280</span><button id="publish" type="submit" disabled>Publish post</button></div>
+        <p class="tiny attachment-hint">JPG, PNG, WebP or GIF · up to 5 MB</p>
+      </form>
+      <div class="feed-heading"><h2>Latest posts</h2><span id="postCount" class="muted"></span></div>
+      <div id="timeline" aria-busy="false"><div class="panel empty">Load a profile to see your timeline.</div></div>
+    </section>
+    <section class="feed" id="profile" hidden aria-labelledby="profileTitle">
+      <div class="heading"><div><p class="eyebrow">YOUR JOURNAL</p><h1 id="profileTitle">My profile</h1><p class="muted">Your public profile and recent posts.</p></div></div>
+      <section class="panel profile" id="fullProfile"><p class="muted">Load a demo account using the sidebar.</p></section>
+      <div class="feed-heading"><h2>My recent posts</h2><span class="muted" id="myPostCount"></span></div>
+      <div id="myPosts"><div class="panel empty">Load a profile first.</div></div>
+    </section>
+    <section class="feed" id="connect" hidden aria-labelledby="connectTitle">
+      <div class="heading"><div><p class="eyebrow">YOUR COMMUNITY</p><h1 id="connectTitle">Connect</h1><p class="muted">Discover demo profiles or look up a user by ID.</p></div></div>
+      <form class="panel" id="discoverForm"><label for="discoverId">Find a user by ID</label><div class="input-row"><input id="discoverId" placeholder="e.g. u100" required><button type="submit">Find user</button></div></form>
+      <div id="discoverResults" class="discover-results"></div>
+      <p class="tiny">The API supports lookup by ID, not a searchable user directory. Follow and unfollow actions update your home timeline.</p>
+    </section>
+    <aside class="rightbar">
+      <section class="panel"><p class="eyebrow">BUILD YOUR NETWORK</p><h2>Connect with others</h2><p class="muted">Follow someone to see their posts in your feed.</p>
+        <form id="followForm"><label for="followId">User ID</label><input id="followId" placeholder="e.g. u100" required><div class="actions"><button id="follow" type="submit" disabled>Follow</button><button id="unfollow" class="secondary" type="button" disabled>Unfollow</button></div></form>
+        <div class="quick"><button class="secondary" data-target="u100">Alice · u100</button><button class="secondary" data-target="u200">Bob · u200</button></div>
+      </section>
+      <section class="panel architecture"><p class="eyebrow">UNDER THE HOOD</p><h2>Cloud powered</h2><p class="muted">Every interaction connects to your local serverless backend.</p><div class="stack"><span>API Gateway</span><span>Lambda</span><span>DynamoDB</span><span>SQS + SNS</span><span>S3</span></div><p class="tiny">Local development environment</p></section>
+      <details class="panel"><summary>API settings</summary><form id="apiForm"><label for="apiUrl">API base URL</label><input id="apiUrl" type="url" required placeholder="http://localhost:4566/restapis/…"><button type="submit">Save &amp; connect</button></form></details>
+    </aside>
+  </main>
+  <dialog id="imageViewer" aria-label="Image viewer"><div class="viewer-head"><span>Image attachment</span><button id="closeViewer" type="button" class="secondary" aria-label="Close image viewer">Close ×</button></div><img id="viewerImage" alt="Enlarged post attachment"></dialog>
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
